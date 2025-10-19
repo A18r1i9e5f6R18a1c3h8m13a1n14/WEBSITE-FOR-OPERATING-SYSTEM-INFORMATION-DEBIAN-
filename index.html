@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Server Debian 12</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-server"></i> System Monitoring - Debian 12</h1>
+      <p>Informasi real-time tentang status dan performa server</p>
+      <div id="statusText" class="status-badge status-online">
+        <i class="fas fa-circle"></i>
+        <span>Server Online</span>
+      </div>
+    </div>
+    
+    <div class="grid">
+      <!-- CPU Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-microchip"></i>
+          <span>CPU</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Model</span>
+            <span class="info-value" id="cpuModel">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Cores</span>
+            <span class="info-value" id="cpuCores">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Architecture</span>
+            <span class="info-value" id="cpuArch">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Frequency</span>
+            <span class="info-value" id="cpuFreq">Loading...</span>
+          </div>
+        </div>
+        
+        <div class="label">Usage: <span id="cpuUsage">0%</span></div>
+        <div class="progress">
+          <div id="cpuBar" class="progress-bar"></div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="cpuChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Memory Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-memory"></i>
+          <span>Memory (RAM)</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Total</span>
+            <span class="info-value" id="ramTotal">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Used</span>
+            <span class="info-value" id="ramUsed">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Available</span>
+            <span class="info-value" id="ramAvailable">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Swap Total</span>
+            <span class="info-value" id="swapTotal">Loading...</span>
+          </div>
+        </div>
+        
+        <div class="label">Usage: <span id="ramUsage">0%</span></div>
+        <div class="progress">
+          <div id="ramBar" class="progress-bar"></div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="ramChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Disk Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-hdd"></i>
+          <span>Disk Storage</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Total</span>
+            <span class="info-value" id="diskTotal">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Used</span>
+            <span class="info-value" id="diskUsed">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Free</span>
+            <span class="info-value" id="diskFree">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Filesystem</span>
+            <span class="info-value" id="diskFilesystem">Loading...</span>
+          </div>
+        </div>
+        
+        <div class="label">Usage: <span id="diskUsage">0%</span></div>
+        <div class="progress">
+          <div id="diskBar" class="progress-bar"></div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="diskChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- System Info Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-info-circle"></i>
+          <span>System Information</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Hostname</span>
+            <span class="info-value" id="hostname">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">OS</span>
+            <span class="info-value" id="osInfo">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Kernel</span>
+            <span class="info-value" id="kernelVersion">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Uptime</span>
+            <span class="info-value" id="uptime">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Last Boot</span>
+            <span class="info-value" id="lastBoot">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Current Users</span>
+            <span class="info-value" id="currentUsers">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Load Average</span>
+            <span class="info-value" id="loadAverage">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Processes</span>
+            <span class="info-value" id="processCount">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Network Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-network-wired"></i>
+          <span>Network</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Hostname</span>
+            <span class="info-value" id="networkHostname">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">IP Address</span>
+            <span class="info-value" id="ipAddress">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Interface</span>
+            <span class="info-value" id="networkInterface">Loading...</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">RX/TX</span>
+            <span class="info-value" id="networkTraffic">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Services Card -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-cogs"></i>
+          <span>Services Status</span>
+        </div>
+        
+        <div id="servicesList">
+          <!-- Services will be populated here -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="refresh-info">
+      <i class="fas fa-sync-alt"></i> Auto Refresh setiap 5 detik | Terakhir diperbarui: <span id="lastUpdate">-</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
